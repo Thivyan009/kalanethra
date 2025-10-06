@@ -1,0 +1,34 @@
+# Node
+node_modules/
+.npm/
+.pnpm-store/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+.next/
+out/
+dist/
+build/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# OS/Editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Coverage
+coverage/
+
+# Misc
+.vercel
+.rlhistory
