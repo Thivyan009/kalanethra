@@ -1,30 +1,82 @@
-# Portfolio template design
+# Kalanethra
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+A modern Next.js application built with React 19, TypeScript, and Tailwind CSS.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/lenxisms-projects/v0-portfolio-template-design)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/0INS7N2xMca)
+## 🚀 Features
 
-## Overview
+- **Next.js 15** - Latest React framework with App Router
+- **React 19** - Cutting-edge React features
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **Radix UI** - Accessible component primitives
+- **Lucide React** - Beautiful icons
+- **Vercel Analytics** - Performance monitoring
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+## 🛠️ Tech Stack
 
-## Deployment
+- **Framework**: Next.js 15.5.4
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4.1.9
+- **UI Components**: Radix UI primitives
+- **Icons**: Lucide React
+- **Forms**: React Hook Form with Zod validation
+- **Charts**: Recharts
+- **Themes**: Next Themes
+- **Package Manager**: pnpm
 
-Your project is live at:
+## 📦 Getting Started
 
-**[https://vercel.com/lenxisms-projects/v0-portfolio-template-design](https://vercel.com/lenxisms-projects/v0-portfolio-template-design)**
+1. **Install dependencies**:
+   ```bash
+   pnpm install
+   ```
 
-## Build your app
+2. **Run the development server**:
+   ```bash
+   pnpm dev
+   ```
 
-Continue building your app on:
+3. **Open your browser**:
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-**[https://v0.dev/chat/projects/0INS7N2xMca](https://v0.dev/chat/projects/0INS7N2xMca)**
+## 🏗️ Available Scripts
 
-## How It Works
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
 
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+## 🎨 UI Components
+
+This project includes a comprehensive set of UI components built with Radix UI:
+
+- Accordion, Alert Dialog, Avatar
+- Checkbox, Collapsible, Context Menu
+- Dialog, Dropdown Menu, Hover Card
+- Navigation Menu, Popover, Progress
+- Radio Group, Scroll Area, Select
+- Separator, Slider, Switch
+- Tabs, Toast, Toggle, Tooltip
+
+## 📁 Project Structure
+
+```
+├── app/                 # Next.js App Router
+├── components/          # Reusable UI components
+├── hooks/              # Custom React hooks
+├── lib/                # Utility functions
+├── public/             # Static assets
+└── styles/             # Global styles
+```
+
+## 🚀 Deployment
+
+This project is optimized for deployment on Vercel:
+
+1. Connect your repository to Vercel
+2. Configure build settings
+3. Deploy automatically on push to main branch
+
+## 📝 License
+
+Private project - All rights reserved.
