@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react"
 export function AboutSection() {
   const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set())
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [showAll, setShowAll] = useState(false)
 
   // Intersection Observer for scroll animations
   useEffect(() => {
@@ -237,12 +238,12 @@ export function AboutSection() {
             {/* Vertical center line (md+) */}
             <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-accent to-gold opacity-30 -translate-x-1/2"></div>
 
-            <div className="space-y-10 md:space-y-14">
-              {timelineEvents.map((event, index) => {
+            <div className="space-y-6 md:space-y-10">
+              {(showAll ? timelineEvents : timelineEvents.slice(0, 4)).map((event, index) => {
                 const isLeft = index % 2 === 0
                 const cardVisible = visibleCards.has(index)
                 return (
-                  <div key={event.id} className="relative py-2 md:py-4">
+                  <div key={event.id} className="relative py-1 md:py-2">
                     {/* Row grid */}
                     <div className="md:grid md:grid-cols-2 md:gap-8 items-center">
                       {/* Card column (alternating) */}
@@ -255,7 +256,7 @@ export function AboutSection() {
                         >
                           <Card className={`group overflow-hidden bg-card/80 glass-effect border border-border/50 hover:shadow-xl transition-all duration-500 ease-out ${cardVisible ? 'shadow-xl scale-100' : 'shadow-none scale-95'}`}>
                             {/* Event Image */}
-                            <div className="relative h-48 overflow-hidden">
+                            <div className="relative h-40 md:h-44 overflow-hidden">
                               <Image
                                 src={event.image}
                                 alt={event.title}
@@ -347,6 +348,17 @@ export function AboutSection() {
           </div>
         </div>
 
+
+        {/* Show more/less for timeline */}
+        <div className="mb-20 flex justify-center">
+          <Button
+            variant="outline"
+            className="px-6 primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            onClick={() => setShowAll((v) => !v)}
+          >
+            {showAll ? 'Show less' : 'Show more'}
+          </Button>
+        </div>
 
         {/* Cultural Gallery Section */}
         <div className="mb-16">
