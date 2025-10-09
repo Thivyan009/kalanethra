@@ -3,23 +3,52 @@
 import type React from "react"
 
 import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { toast } from "@/hooks/use-toast"
+import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, User } from "lucide-react"
+
+const contactSchema = z.object({
+  name: z.string().min(2, { message: "Name must be at least 2 characters." }).max(80),
+  email: z.string().email({ message: "Please enter a valid email address." }),
+  message: z.string().min(10, { message: "Message must be at least 10 characters." }).max(1000),
+})
+
+type ContactValues = z.infer<typeof contactSchema>
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const form = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", message: "" },
+    mode: "onTouched",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
+  const onSubmit = async (values: ContactValues) => {
+    try {
+      setIsSubmitting(true)
+      // Simulate async submit; integrate with API/email service here
+      await new Promise((r) => setTimeout(r, 800))
+      toast({ title: "Message sent", description: "Thanks for reaching out! We'll get back soon." })
+      form.reset()
+    } catch (err) {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again in a moment.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -39,50 +68,68 @@ export function ContactSection() {
           {/* Contact Form */}
           <Card className="p-8">
             <h3 className="text-2xl font-bold mb-6 font-[family-name:var(--font-playfair)]">{"Send Us a Message"}</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">
-                  Name
-                </label>
-                <Input
-                  id="name"
-                  type="text"
-                  placeholder="Your name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  required
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Name</FormLabel>
+                      <FormControl>
+                        <InputGroup>
+                          <InputGroupAddon>
+                            <User className="size-4" />
+                          </InputGroupAddon>
+                          <InputGroupInput placeholder="Your name" {...field} />
+                        </InputGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="your.email@example.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  required
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <InputGroup>
+                          <InputGroupAddon>
+                            <Mail className="size-4" />
+                          </InputGroupAddon>
+                          <InputGroupInput type="email" placeholder="your.email@example.com" {...field} />
+                        </InputGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
-                  Message
-                </label>
-                <Textarea
-                  id="message"
-                  placeholder="Tell us about your interest in Kalanethra..."
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  required
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Message</FormLabel>
+                      <FormControl>
+                        <InputGroup className="h-auto">
+                          <InputGroupAddon align="block-start">
+                            <MapPin className="size-4 opacity-60" />
+                            <span className="sr-only">Message</span>
+                          </InputGroupAddon>
+                          <InputGroupTextarea rows={5} placeholder="Tell us about your interest in Kalanethra..." {...field} />
+                        </InputGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                Send Message
-              </Button>
-            </form>
+                <Button type="submit" disabled={isSubmitting} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </Button>
+              </form>
+            </Form>
           </Card>
 
           {/* Contact Information */}
@@ -122,23 +169,40 @@ export function ContactSection() {
 
             <Card className="p-6">
               <h3 className="text-xl font-bold mb-4 font-[family-name:var(--font-playfair)]">{"Follow Us"}</h3>
-              <div className="flex gap-4">
-                <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
-                  <a href="#" aria-label="Facebook">
-                    <Facebook className="w-5 h-5" />
-                  </a>
-                </Button>
-                <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
-                  <a href="#" aria-label="Instagram">
-                    <Instagram className="w-5 h-5" />
-                  </a>
-                </Button>
-                <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
-                  <a href="#" aria-label="LinkedIn">
-                    <Linkedin className="w-5 h-5" />
-                  </a>
-                </Button>
-              </div>
+              <TooltipProvider>
+                <div className="flex gap-4">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
+                        <a href="#" aria-label="Facebook">
+                          <Facebook className="w-5 h-5" />
+                        </a>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Facebook</TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
+                        <a href="#" aria-label="Instagram">
+                          <Instagram className="w-5 h-5" />
+                        </a>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Instagram</TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button asChild variant="ghost" size="icon" className="w-12 h-12 bg-accent/20 rounded-lg hover:bg-accent hover:text-accent-foreground">
+                        <a href="#" aria-label="LinkedIn">
+                          <Linkedin className="w-5 h-5" />
+                        </a>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>LinkedIn</TooltipContent>
+                  </Tooltip>
+                </div>
+              </TooltipProvider>
             </Card>
 
             <Card className="p-6 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">

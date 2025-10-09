@@ -95,6 +95,13 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    background: 
+      radial-gradient(600px circle at 50% 0%, oklch(0.45 0.04 35 / 0.03), transparent 40%),
+      radial-gradient(600px circle at 50% 100%, oklch(0.35 0.03 30 / 0.02), transparent 40%),
+      radial-gradient(400px circle at 0% 50%, oklch(0.50 0.04 30 / 0.02), transparent 40%),
+      radial-gradient(400px circle at 100% 50%, oklch(0.40 0.03 35 / 0.02), transparent 40%),
+      oklch(0.95 0.015 45);
+    background-attachment: fixed;
   }
 }
 
@@ -137,6 +144,33 @@
   animation: gradientShift 15s ease infinite;
 }
 
+/* Tamil-inspired gradients */
+.tamil-gradient {
+  background: linear-gradient(135deg, 
+    oklch(0.45 0.04 35) 0%, 
+    oklch(0.50 0.04 40) 25%, 
+    oklch(0.35 0.03 30) 50%, 
+    oklch(0.40 0.03 35) 75%, 
+    oklch(0.45 0.04 35) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.tamil-mesh {
+  background: 
+    radial-gradient(600px circle at 50% 0%, oklch(0.45 0.04 35 / 0.2), transparent 40%),
+    radial-gradient(600px circle at 50% 100%, oklch(0.35 0.03 30 / 0.15), transparent 40%),
+    radial-gradient(400px circle at 0% 50%, oklch(0.50 0.04 30 / 0.18), transparent 40%),
+    radial-gradient(400px circle at 100% 50%, oklch(0.40 0.03 35 / 0.12), transparent 40%);
+}
+
+.tamil-orbs {
+  background: 
+    radial-gradient(circle at 25% 25%, oklch(0.45 0.04 35 / 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, oklch(0.35 0.03 30 / 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, oklch(0.50 0.04 30 / 0.05) 0%, transparent 50%);
+}
+
 .text-gradient {
   background: linear-gradient(90deg, oklch(0.45 0.04 35), oklch(0.50 0.04 40), oklch(0.55 0.03 45));
   background-size: 200% auto;
@@ -153,6 +187,29 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textShimmer 4s ease-in-out infinite;
+}
+
+/* Gold utility classes */
+.from-gold {
+  --tw-gradient-from: oklch(0.50 0.04 30);
+  --tw-gradient-to: oklch(0.50 0.04 30 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-gold {
+  --tw-gradient-to: oklch(0.50 0.04 30);
+}
+
+.bg-gold {
+  background-color: oklch(0.50 0.04 30);
+}
+
+.text-gold {
+  color: oklch(0.50 0.04 30);
+}
+
+.border-gold {
+  border-color: oklch(0.50 0.04 30);
 }
 
 /* ===== ADVANCED SHADOWS ===== */
@@ -197,6 +254,21 @@
   50% { background-position: 100% 50%; }
 }
 
+@keyframes gradientOrb {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  33% { 
+    transform: translate(30px, -30px) scale(1.1);
+    opacity: 0.6;
+  }
+  66% { 
+    transform: translate(-20px, 20px) scale(0.9);
+    opacity: 0.7;
+  }
+}
+
 @keyframes textShimmer {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -204,7 +276,7 @@
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes pulse {
@@ -220,7 +292,7 @@
 @keyframes fadeInUp {
   0% {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   100% {
     opacity: 1;
@@ -231,7 +303,7 @@
 @keyframes fadeInScale {
   0% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
   100% {
     opacity: 1;
@@ -242,7 +314,7 @@
 @keyframes slideInLeft {
   0% {
     opacity: 0;
-    transform: translateX(-50px);
+    transform: translateX(-20px);
   }
   100% {
     opacity: 1;
@@ -253,7 +325,7 @@
 @keyframes slideInRight {
   0% {
     opacity: 0;
-    transform: translateX(50px);
+    transform: translateX(20px);
   }
   100% {
     opacity: 1;
@@ -280,6 +352,41 @@
   animation-delay: 2s;
 }
 
+.animate-float-slow {
+  animation: float 12s ease-in-out infinite;
+}
+
+.animate-gradient-orb {
+  animation: gradientOrb 20s ease-in-out infinite;
+}
+
+/* Parallax effects */
+.parallax-slow {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.parallax-medium {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Counter animation */
+.counter-animate {
+  animation: counterPulse 2s ease-in-out infinite;
+}
+
+@keyframes counterPulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
 .animate-shimmer {
   position: relative;
   overflow: hidden;
@@ -297,19 +404,19 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInUp 1s ease-out forwards;
 }
 
 .animate-fade-in-scale {
-  animation: fadeInScale 0.6s ease-out forwards;
+  animation: fadeInScale 0.8s ease-out forwards;
 }
 
 .animate-slide-in-left {
-  animation: slideInLeft 0.8s ease-out forwards;
+  animation: slideInLeft 1s ease-out forwards;
 }
 
 .animate-slide-in-right {
-  animation: slideInRight 0.8s ease-out forwards;
+  animation: slideInRight 1s ease-out forwards;
 }
 
 .animate-ravana-glow {
@@ -353,10 +460,15 @@
 
 /* ===== ENHANCED SECTIONS ===== */
 .hero-section {
-  background: linear-gradient(135deg, 
-    oklch(0.95 0.015 45) 0%, 
-    oklch(0.96 0.01 40) 50%, 
-    oklch(0.92 0.015 40) 100%);
+  background: 
+    radial-gradient(600px circle at 50% 0%, oklch(0.45 0.04 35 / 0.2), transparent 40%),
+    radial-gradient(600px circle at 50% 100%, oklch(0.35 0.03 30 / 0.15), transparent 40%),
+    radial-gradient(400px circle at 0% 50%, oklch(0.50 0.04 30 / 0.18), transparent 40%),
+    radial-gradient(400px circle at 100% 50%, oklch(0.40 0.03 35 / 0.12), transparent 40%),
+    linear-gradient(135deg, 
+      oklch(0.95 0.015 45) 0%, 
+      oklch(0.96 0.01 40) 50%, 
+      oklch(0.92 0.015 40) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -368,9 +480,26 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(circle at 30% 20%, oklch(0.45 0.04 35 / 0.05) 0%, transparent 50%),
-              radial-gradient(circle at 70% 80%, oklch(0.35 0.03 30 / 0.05) 0%, transparent 50%);
-  animation: gradientShift 20s ease infinite;
+  background: 
+    radial-gradient(circle at 25% 25%, oklch(0.45 0.04 35 / 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, oklch(0.35 0.03 30 / 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, oklch(0.50 0.04 30 / 0.05) 0%, transparent 50%);
+  animation: gradientShift 15s ease infinite;
+  opacity: 0.7;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
 }
 
 /* ===== ENHANCED CARDS ===== */
@@ -437,6 +566,39 @@
   box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.2);
 }
 
+/* Enhanced Button Styles */
+.primary-gradient {
+  background: linear-gradient(135deg, oklch(0.45 0.04 35), oklch(0.50 0.04 40), oklch(0.55 0.03 45)) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 8s ease infinite !important;
+  border: none !important;
+  color: white !important;
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, oklch(0.35 0.03 30), oklch(0.40 0.03 35), oklch(0.45 0.04 40)) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 6s ease infinite !important;
+  border: none !important;
+  color: white !important;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, oklch(0.50 0.04 30), oklch(0.55 0.04 35), oklch(0.60 0.03 40)) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 10s ease infinite !important;
+  border: none !important;
+  color: white !important;
+}
+
+/* Button hover effects */
+.primary-gradient:hover,
+.accent-gradient:hover,
+.gold-gradient:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 15px 35px -5px rgb(0 0 0 / 0.3) !important;
+}
+
 /* ===== SCROLL ANIMATIONS ===== */
 .scroll-animate {
   transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
@@ -461,4 +623,91 @@
 
 .scroll-animate-delay-400 {
   transition-delay: 0.4s;
+}
+
+/* ===== TIMELINE SCROLL ANIMATIONS ===== */
+@keyframes scrollReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes timelineDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Timeline Animation Classes */
+.timeline-card {
+  opacity: 0;
+  transform: translateY(32px) scale(0.95);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.timeline-dot {
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-dot.visible {
+  opacity: 1;
+  transform: scale(1);
+  animation: timelineDotPulse 2s ease-in-out infinite;
+}
+
+.timeline-content {
+  opacity: 0;
+  transition: all 0.5s ease-out;
+}
+
+.timeline-content.visible {
+  opacity: 1;
 }
