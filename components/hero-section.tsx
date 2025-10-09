@@ -61,7 +61,7 @@ export function HeroSection() {
   }, [typedText, currentWordIndex, isDeleting, isPaused, prefersReducedMotion])
 
   return (
-    <section id="home" className="relative min-h-[90vh] md:min-h-screen flex items-center hero-section overflow-hidden">
+    <section id="home" className="relative min-h-[90vh] md:min-h-screen flex items-start md:items-center hero-section overflow-hidden pt-20 sm:pt-24">
       {/* Enhanced parallax background elements */}
       <div className="absolute inset-0 subtle-pattern"></div>
       
@@ -121,17 +121,12 @@ export function HeroSection() {
 
             <div className="space-y-3 sm:space-y-4">
               <h1 className="premium-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] sm:leading-[0.95] tracking-tight">
-                {/* Mobile: show static tagline to avoid single-letter typing artifacts */}
-                <span className="sm:hidden text-gradient-gold inline-block">
-                  Tamil Cultural Heritage at SLIIT
-                </span>
-                {/* Desktop/tablet: keep typing effect */}
-                <span className="hidden sm:inline text-gradient-gold min-h-[1.2em]">
+                <span className="text-gradient-gold min-h-[1.2em] inline-block">
                   {typedText}
                   <span className="animate-pulse">|</span>
                 </span>
               </h1>
-              <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left hidden sm:block">
+              <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left">
                 Tamil Cultural Heritage at SLIIT
               </p>
             </div>
@@ -198,7 +193,7 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
               
               {/* Image */}
-              <div className="relative h-[260px] xs:h-[320px] sm:h-[380px] md:h-[480px] lg:h-[560px]">
+              <div className="relative h-[260px] sm:h-[360px] md:h-[480px] lg:h-[560px]">
                 <Image
                   src="/images/ravana-hero.jpg"
                   alt="Kalanethra cultural performance"
