@@ -121,12 +121,17 @@ export function HeroSection() {
 
             <div className="space-y-3 sm:space-y-4">
               <h1 className="premium-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] sm:leading-[0.95] tracking-tight">
-                <span className="text-gradient-gold min-h-[1.2em] inline-block">
+                {/* Mobile: show static tagline to avoid single-letter typing artifacts */}
+                <span className="sm:hidden text-gradient-gold inline-block">
+                  Tamil Cultural Heritage at SLIIT
+                </span>
+                {/* Desktop/tablet: keep typing effect */}
+                <span className="hidden sm:inline text-gradient-gold min-h-[1.2em]">
                   {typedText}
                   <span className="animate-pulse">|</span>
                 </span>
               </h1>
-              <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left">
+              <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left hidden sm:block">
                 Tamil Cultural Heritage at SLIIT
               </p>
             </div>
