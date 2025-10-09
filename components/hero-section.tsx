@@ -61,13 +61,13 @@ export function HeroSection() {
   }, [typedText, currentWordIndex, isDeleting, isPaused, prefersReducedMotion])
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center hero-section overflow-hidden">
+    <section id="home" className="relative min-h-[90vh] md:min-h-screen flex items-center hero-section overflow-hidden">
       {/* Enhanced parallax background elements */}
       <div className="absolute inset-0 subtle-pattern"></div>
       
       {/* Minimal floating particles (disabled if reduced motion) */}
       {!prefersReducedMotion && (
-        <div className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0 hidden sm:block">
           {[...Array(6)].map((_, i) => (
             <div
               key={i}
@@ -84,7 +84,7 @@ export function HeroSection() {
       )}
       
       {/* Tamil-inspired animated gradient orbs (reduced motion: static) */}
-      <div className="pointer-events-none absolute inset-0">
+      <div className="pointer-events-none absolute inset-0 hidden sm:block">
         {/* Primary brown orb */}
         <div 
           className="absolute -top-40 -left-40 w-80 h-80 primary-gradient/15 rounded-full blur-3xl"
@@ -110,37 +110,37 @@ export function HeroSection() {
         ></div>
       </div>
 
-      <div className="relative z-10 container mx-auto px-6 lg:px-12 max-w-7xl">
-        <div className="grid gap-10 lg:gap-16 md:grid-cols-2 items-center">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
+        <div className="grid gap-8 sm:gap-10 lg:gap-16 md:grid-cols-2 items-center">
           {/* Left: Heading, description, CTAs */}
-          <div className="space-y-6 animate-fade-in-up">
-            <div className="inline-flex items-center px-4 py-2 glass-effect rounded-full border border-border/50">
+          <div className="space-y-5 sm:space-y-6 animate-fade-in-up">
+            <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 glass-effect rounded-full border border-border/50 w-max">
               <div className="w-2 h-2 bg-primary/60 rounded-full mr-3"></div>
               <span className="text-sm font-medium text-muted-foreground">Tamil Community of SLIIT</span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="premium-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight">
+            <div className="space-y-3 sm:space-y-4">
+              <h1 className="premium-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] sm:leading-[0.95] tracking-tight">
                 <span className="text-gradient-gold min-h-[1.2em] inline-block">
                   {typedText}
                   <span className="animate-pulse">|</span>
                 </span>
               </h1>
-              <p className="modern-text text-xl md:text-2xl text-muted-foreground animate-slide-in-left">
+              <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left">
                 Tamil Cultural Heritage at SLIIT
               </p>
             </div>
 
-            <p className="modern-text text-base md:text-lg text-muted-foreground/90 max-w-xl">
+            <p className="modern-text text-sm sm:text-base md:text-lg text-muted-foreground/90 max-w-xl">
               Celebrate classical arts, literature, and traditions. Join us to preserve
               <span className="text-gradient font-semibold"> Bharatanatyam</span>,
               <span className="text-gradient font-semibold"> Carnatic music</span>, and timeless Tamil wisdom.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-1 sm:pt-2">
               <Button 
                 size="lg" 
-                className="primary-gradient text-white font-semibold px-8 py-6 modern-shadow-xl hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl" 
+                className="primary-gradient text-white font-semibold px-6 sm:px-8 py-5 sm:py-6 modern-shadow-xl hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl" 
                 asChild
               >
                 <a href="#contact">
@@ -150,7 +150,7 @@ export function HeroSection() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="accent-gradient text-white font-semibold px-8 py-6 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl" 
+                className="accent-gradient text-white font-semibold px-6 sm:px-8 py-5 sm:py-6 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl" 
                 asChild
               >
                 <a href="#events">
@@ -160,7 +160,7 @@ export function HeroSection() {
             </div>
 
             {/* Stats */}
-            <div className="pt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
+            <div className="pt-4 sm:pt-6 flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 sm:gap-y-3 text-xs sm:text-sm text-muted-foreground">
               <div className="inline-flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-gradient">500+</span>
                 <span className="modern-text">members</span>
@@ -179,13 +179,13 @@ export function HeroSection() {
           </div>
 
           {/* Right: Hero visual with Tamil-inspired effects */}
-          <div className="relative">
+          <div className="relative mt-6 md:mt-0">
             {/* Tamil-style glow effects */}
             <div className="absolute -inset-8 hidden md:block rounded-[2.5rem] primary-gradient/8 blur-3xl"></div>
             <div className="absolute -inset-4 hidden md:block rounded-[2rem] gold-gradient/6 blur-2xl"></div>
             
             {/* Main image container */}
-            <div className="relative rounded-[1.75rem] overflow-hidden modern-shadow-xl">
+            <div className="relative rounded-xl sm:rounded-[1.75rem] overflow-hidden modern-shadow-xl">
               {/* Tamil-style mesh overlay */}
               <div className="absolute inset-0 tamil-mesh opacity-25"></div>
               
@@ -193,7 +193,7 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
               
               {/* Image */}
-              <div className="relative h-[360px] sm:h-[420px] md:h-[520px] lg:h-[560px]">
+              <div className="relative h-[260px] xs:h-[320px] sm:h-[380px] md:h-[480px] lg:h-[560px]">
                 <Image
                   src="/images/ravana-hero.jpg"
                   alt="Kalanethra cultural performance"
@@ -220,7 +220,7 @@ export function HeroSection() {
       </div>
       
       {/* Simple scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+      <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 hidden xs:block">
         <div className="flex flex-col items-center gap-2 text-muted-foreground/50">
           <div className="w-6 h-10 border border-muted-foreground/30 rounded-full flex justify-center">
             <div className="w-1 h-3 bg-muted-foreground/50 rounded-full mt-2"></div>
