@@ -679,6 +679,15 @@
   }
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Timeline Animation Classes */
 .timeline-card {
   opacity: 0;
@@ -710,4 +719,9 @@
 
 .timeline-content.visible {
   opacity: 1;
+}
+
+/* Mandala Animation */
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
 }

@@ -110,6 +110,30 @@ export function HeroSection() {
         ></div>
       </div>
 
+      {/* Brown Mandala PNG Images - Top Left Corner */}
+      <div className="absolute -top-56 -left-56 w-[448px] h-[448px] opacity-25 pointer-events-none hidden sm:block">
+        <Image
+          src="/mandala-brown.png"
+          alt="Decorative mandala"
+          width={448}
+          height={448}
+          className="animate-spin-slow"
+          style={{ animationDuration: '20s' }}
+        />
+      </div>
+
+      {/* Brown Mandala PNG Images - Bottom Right Corner */}
+      <div className="absolute -bottom-64 -right-64 w-[512px] h-[512px] opacity-25 pointer-events-none hidden sm:block">
+        <Image
+          src="/mandala-brown.png"
+          alt="Decorative mandala"
+          width={512}
+          height={512}
+          className="animate-spin-slow"
+          style={{ animationDuration: '22s' }}
+        />
+      </div>
+
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
         <div className="grid gap-8 sm:gap-10 lg:gap-16 md:grid-cols-2 items-center">
           {/* Left: Heading, description, CTAs */}
