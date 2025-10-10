@@ -9,14 +9,15 @@ export function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 relative">
                 <Image
-                  src="/kalanethra-logo.png"
+                  src="/logo.png"
                   alt="Kalanethra Logo"
                   fill
                   className="object-contain"
-                  priority
+                  priority={false}
+                  sizes="40px"
+                  decoding="async"
                 />
               </div>
-              <h3 className="text-lg font-bold premium-heading">Kalanethra</h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Celebrating Tamil classical arts, literature, and cultural heritage at SLIIT. 

@@ -39,17 +39,14 @@ export function Navigation() {
           <div className="flex items-center gap-3 animate-slide-in-left">
             <div className="w-12 h-12 relative animate-float">
               <Image
-                src="/kalanethra-logo.png"
+                src="/logo.png"
                 alt="Kalanethra Logo"
                 fill
-                className="object-contain drop-shadow-lg"
-                priority
+                className="object-contain drop-shadow-lg origin-left scale-[2.25] md:scale-[2.75]"
+                priority={false}
+                sizes="48px"
+                decoding="async"
               />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-foreground premium-heading">
-                <span className="text-gradient">Kalanethra</span>
-              </h1>
             </div>
           </div>
 
@@ -72,14 +69,16 @@ export function Navigation() {
           </div>
 
           {/* Enhanced Mobile Menu Button */}
-          <button 
-            className="md:hidden p-3 text-muted-foreground hover:text-foreground transition-all duration-300 rounded-lg hover:bg-secondary/20 btn-enhanced" 
+          <Button 
+            variant="ghost"
+            size="icon"
+            className="md:hidden text-muted-foreground hover:text-foreground btn-enhanced" 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <div className={`transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-90' : ''}`}>
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </div>
-          </button>
+          </Button>
         </div>
 
         {/* Enhanced Mobile Menu */}

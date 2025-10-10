@@ -119,6 +119,8 @@ export function HeroSection() {
           height={448}
           className="animate-spin-slow"
           style={{ animationDuration: '20s' }}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -131,6 +133,8 @@ export function HeroSection() {
           height={512}
           className="animate-spin-slow"
           style={{ animationDuration: '22s' }}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -224,6 +228,8 @@ export function HeroSection() {
                   fill
                   className="object-cover"
                   priority
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                  decoding="async"
                 />
               </div>
               
