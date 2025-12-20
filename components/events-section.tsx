@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Calendar, MapPin, Clock } from "lucide-react"
 import { useScrollAnimation, useScrollAnimationMultiple } from "@/hooks/use-scroll-animation"
+import Image from "next/image"
 
 export function EventsSection() {
   const events = [
@@ -87,10 +88,13 @@ export function EventsSection() {
             
             <div className="grid md:grid-cols-2 gap-0 relative z-10">
               <div className="relative h-80 md:h-auto overflow-hidden">
-                <img
+                <Image
                   src={events[0].image || "/placeholder.svg"}
                   alt={events[0].title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute top-6 left-6 ravana-gradient text-primary-foreground px-6 py-3 rounded-full font-bold text-lg animate-ravana-glow shadow-lg">
@@ -153,10 +157,13 @@ export function EventsSection() {
               }`}
             >
               <div className="relative h-48 overflow-hidden">
-                <img
+                <Image
                   src={event.image || "/placeholder.svg"}
                   alt={event.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
                 />
               </div>
               <div className="p-6">

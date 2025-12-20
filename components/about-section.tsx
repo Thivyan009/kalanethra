@@ -269,6 +269,9 @@ export function AboutSection() {
                                 fill
                                 className={`object-cover group-hover:scale-105 transition-all duration-700 ease-out ${cardVisible ? 'scale-100 opacity-100' : 'scale-110 opacity-70'}`}
                                 style={{ transitionDelay: `${index * 150 + 200}ms` }}
+                                sizes="(max-width: 768px) 100vw, 50vw"
+                                loading="lazy"
+                                quality={85}
                               />
                               <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-500 ${cardVisible ? 'opacity-100' : 'opacity-50'}`} />
                               {/* Status Badge */}
@@ -405,6 +408,9 @@ export function AboutSection() {
                       alt={item.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      loading="lazy"
+                      quality={85}
                     />
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

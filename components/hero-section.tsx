@@ -17,10 +17,12 @@ export function HeroSection() {
   const pauseTime = 2000
   
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
   const mousePosition = useMouseParallax()
 
   useEffect(() => {
     if (typeof window === "undefined") return
+    setIsMounted(true)
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => setPrefersReducedMotion(mq.matches)
     update()
@@ -65,8 +67,8 @@ export function HeroSection() {
       {/* Enhanced parallax background elements */}
       <div className="absolute inset-0 subtle-pattern"></div>
       
-      {/* Minimal floating particles (disabled if reduced motion) */}
-      {!prefersReducedMotion && (
+      {/* Minimal floating particles (disabled if reduced motion, deferred until mounted) */}
+      {isMounted && !prefersReducedMotion && (
         <div className="pointer-events-none absolute inset-0 hidden sm:block">
           {[...Array(6)].map((_, i) => (
             <div
@@ -83,60 +85,68 @@ export function HeroSection() {
         </div>
       )}
       
-      {/* Tamil-inspired animated gradient orbs (reduced motion: static) */}
-      <div className="pointer-events-none absolute inset-0 hidden sm:block">
-        {/* Primary brown orb */}
-        <div 
-          className="absolute -top-40 -left-40 w-80 h-80 primary-gradient/15 rounded-full blur-3xl"
-          style={{ transform: `translate(${prefersReducedMotion ? 0 : mousePosition.x * 0.1}px, ${prefersReducedMotion ? 0 : mousePosition.y * 0.1}px)` }}
-        ></div>
-        
-        {/* Accent sepia orb */}
-        <div 
-          className="absolute -bottom-40 -right-40 w-96 h-96 accent-gradient/12 rounded-full blur-3xl"
-          style={{ transform: `translate(${prefersReducedMotion ? 0 : -mousePosition.x * 0.05}px, ${prefersReducedMotion ? 0 : -mousePosition.y * 0.05}px)` }}
-        ></div>
-        
-        {/* Gold orb */}
-        <div 
-          className="absolute top-1/4 right-1/4 w-64 h-64 gold-gradient/10 rounded-full blur-3xl"
-          style={{ transform: `translate(${prefersReducedMotion ? 0 : mousePosition.x * 0.08}px, ${prefersReducedMotion ? 0 : -mousePosition.y * 0.08}px)` }}
-        ></div>
-        
-        {/* Warm brown orb */}
-        <div 
-          className="absolute bottom-1/4 left-1/3 w-48 h-48 bg-gradient-to-br from-[oklch(0.55_0.03_40)]/12 to-[oklch(0.50_0.04_35)]/8 rounded-full blur-3xl"
-          style={{ transform: `translate(${prefersReducedMotion ? 0 : -mousePosition.x * 0.06}px, ${prefersReducedMotion ? 0 : mousePosition.y * 0.06}px)` }}
-        ></div>
-      </div>
+      {/* Tamil-inspired animated gradient orbs (reduced motion: static, deferred until mounted) */}
+      {isMounted && (
+        <div className="pointer-events-none absolute inset-0 hidden sm:block">
+          {/* Primary brown orb */}
+          <div 
+            className="absolute -top-40 -left-40 w-80 h-80 primary-gradient/15 rounded-full blur-3xl"
+            style={{ transform: `translate(${prefersReducedMotion ? 0 : mousePosition.x * 0.1}px, ${prefersReducedMotion ? 0 : mousePosition.y * 0.1}px)` }}
+          ></div>
+          
+          {/* Accent sepia orb */}
+          <div 
+            className="absolute -bottom-40 -right-40 w-96 h-96 accent-gradient/12 rounded-full blur-3xl"
+            style={{ transform: `translate(${prefersReducedMotion ? 0 : -mousePosition.x * 0.05}px, ${prefersReducedMotion ? 0 : -mousePosition.y * 0.05}px)` }}
+          ></div>
+          
+          {/* Gold orb */}
+          <div 
+            className="absolute top-1/4 right-1/4 w-64 h-64 gold-gradient/10 rounded-full blur-3xl"
+            style={{ transform: `translate(${prefersReducedMotion ? 0 : mousePosition.x * 0.08}px, ${prefersReducedMotion ? 0 : -mousePosition.y * 0.08}px)` }}
+          ></div>
+          
+          {/* Warm brown orb */}
+          <div 
+            className="absolute bottom-1/4 left-1/3 w-48 h-48 bg-gradient-to-br from-[oklch(0.55_0.03_40)]/12 to-[oklch(0.50_0.04_35)]/8 rounded-full blur-3xl"
+            style={{ transform: `translate(${prefersReducedMotion ? 0 : -mousePosition.x * 0.06}px, ${prefersReducedMotion ? 0 : mousePosition.y * 0.06}px)` }}
+          ></div>
+        </div>
+      )}
 
-      {/* Brown Mandala PNG Images - Top Left Corner */}
-      <div className="absolute -top-56 -left-56 w-[448px] h-[448px] opacity-25 pointer-events-none hidden sm:block">
-        <Image
-          src="/mandala-brown.png"
-          alt="Decorative mandala"
-          width={448}
-          height={448}
-          className="animate-spin-slow"
-          style={{ animationDuration: '20s' }}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      {/* Brown Mandala PNG Images - Top Left Corner - Lazy loaded after mount */}
+      {isMounted && (
+        <div className="absolute -top-56 -left-56 w-[448px] h-[448px] opacity-25 pointer-events-none hidden sm:block">
+          <Image
+            src="/mandala-brown.png"
+            alt="Decorative mandala"
+            width={448}
+            height={448}
+            className="animate-spin-slow"
+            style={{ animationDuration: '20s' }}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+          />
+        </div>
+      )}
 
-      {/* Brown Mandala PNG Images - Bottom Right Corner */}
-      <div className="absolute -bottom-64 -right-64 w-[512px] h-[512px] opacity-25 pointer-events-none hidden sm:block">
-        <Image
-          src="/mandala-brown.png"
-          alt="Decorative mandala"
-          width={512}
-          height={512}
-          className="animate-spin-slow"
-          style={{ animationDuration: '22s' }}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      {/* Brown Mandala PNG Images - Bottom Right Corner - Lazy loaded after mount */}
+      {isMounted && (
+        <div className="absolute -bottom-64 -right-64 w-[512px] h-[512px] opacity-25 pointer-events-none hidden sm:block">
+          <Image
+            src="/mandala-brown.png"
+            alt="Decorative mandala"
+            width={512}
+            height={512}
+            className="animate-spin-slow"
+            style={{ animationDuration: '22s' }}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+          />
+        </div>
+      )}
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
         <div className="grid gap-8 sm:gap-10 lg:gap-16 md:grid-cols-2 items-center">
@@ -227,7 +237,8 @@ export function HeroSection() {
                   className="object-cover"
                   priority
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                  decoding="async"
+                  quality={85}
+                  fetchPriority="high"
                 />
               </div>
               
