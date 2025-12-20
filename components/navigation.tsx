@@ -37,15 +37,15 @@ export function Navigation() {
         <div className="flex items-center justify-between">
           {/* Enhanced Logo */}
           <div className="flex items-center gap-3 animate-slide-in-left">
-            <div className="w-12 h-12 relative animate-float">
+            <div className="w-24 h-24 md:w-28 md:h-28 relative animate-float">
               <Image
-                src="/logo.png"
+                src="/kalanethra-logo.png"
                 alt="Kalanethra Logo"
                 fill
-                className="object-contain drop-shadow-lg origin-left scale-[2.25] md:scale-[2.75]"
-                priority={false}
-                sizes="48px"
-                decoding="async"
+                className="object-contain drop-shadow-lg"
+                priority
+                sizes="(max-width: 768px) 96px, 112px"
+                quality={100}
               />
             </div>
           </div>
