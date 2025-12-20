@@ -42,74 +42,78 @@ export function AboutSection() {
   const timelineEvents = [
     {
       id: 1,
-      title: "Pongal Festival 2024",
-      description: "Traditional harvest festival celebration with community cooking, cultural performances, and traditional games",
-      date: "January 15, 2024",
-      time: "6:00 AM - 8:00 PM",
-      location: "SLIIT Main Campus",
+      title: "பொங்கல் விழா 2024",
+      description: "தமிழ் சமூகத்தின் பாரம்பரிய அறுவடைப் பெருவிழா மற்றும் சமூக ஒற்றுமையைக் கொண்டாடும் திருவிழாவாகும். அனைவரும் ஒன்றிணைந்து கொண்டாடும் பண்பாட்டு நிகழ்ச்சிகள், மற்றும் பாரம்பரிய விளையாட்டுகள் ஆகியவை நிகழ்த்தப்படும்.",
+      date: "தை 15, 2024",
+      time: "காலை 6:00 - மாலை 8:00",
+      location: "SLIIT  பிரதான வளாகம்",
       status: "completed",
       attendees: "200+",
-      highlights: ["Traditional cooking", "Cultural performances", "Community games"],
-      image: "/pongal-festival-celebration.jpg"
+      highlights: ["பாரம்பரிய சமையல்", "பண்பாட்டு நிகழ்ச்சிகள்", "சமூக விளையாட்டுகள்"],
+      image: "/pongal-festival-celebration.jpg",
+      link: "https://www.sliit.lk/blog/𝐊𝐚𝐥𝐚𝐚𝐧𝐞𝐭𝐡𝐫𝐚𝐚-2025-கலாந/"
     },
     {
       id: 2,
-      title: "Tamil New Year Celebration",
-      description: "Welcoming the Tamil New Year with traditional rituals, prayers, and cultural programs",
-      date: "April 14, 2024",
-      time: "6:00 AM - 10:00 PM",
-      location: "SLIIT Cultural Center",
+      title: "மகா சிவராத்திரி",
+      description: "மகா சிவராத்திரி பாரம்பரிய உணர்வுகளுடனும் பண்பாட்டு நிகழ்ச்சிகளுடனும் கொண்டாடும் சிறப்பான நிகழ்வு.",
+      date: "சித்திரை 14, 2024",
+      time: "காலை 6:00 – இரவு 10:00",
+      location: "SLIIT பண்பாட்டு மையம்",
       status: "completed",
       attendees: "150+",
-      highlights: ["New Year prayers", "Traditional rituals", "Cultural programs"],
-      image: "/tamil-new-year-celebration-with-traditional-decora.jpg"
+      highlights: ["பிரார்த்தனைகள்", "பாரம்பரிய சடங்குகள்", "பண்பாட்டு நிகழ்ச்சிகள்"],
+      image: "/tamil-new-year-celebration-with-traditional-decora.jpg",
+      link: "https://www.facebook.com/share/p/1AGjJSF9z1/"
     },
     {
       id: 3,
-      title: "Bharatanatyam Workshop Series",
-      description: "Intensive workshop series teaching classical Bharatanatyam dance fundamentals and advanced techniques",
-      date: "May 5-25, 2024",
-      time: "Weekends 2:00 PM - 5:00 PM",
-      location: "SLIIT Dance Studio",
+      title: "கலாநேத்ரா",
+      description: "கலாநேத்ரா தமிழ் கலாச்சாரம் மற்றும் பாரம்பரிய கலைகளை கொண்டாடும் மகிழ்ச்சியான நிகழ்வு.",
+      date: "மே 5–25, 2024",
+      time: "வார இறுதிகள் 2:00 PM – 5:00 PM",
+      location: "SLIIT நடன கலையரங்கு",
       status: "completed",
       attendees: "25",
-      highlights: ["Basic steps", "Mudras", "Expression training"],
-      image: "/bharatanatyam-classical-dance.jpg"
+      highlights: ["பாரம்பரிய நடனம்", "இசை நிகழ்ச்சிகள்", "கலாச்சார காட்சிகள்"],
+      image: "/bharatanatyam-classical-dance.jpg",
+      link: "https://www.sliit.lk/blog/kalaanethraa-2024/"
     },
     {
       id: 4,
-      title: "Carnatic Music Concert",
-      description: "Beautiful rendition of classical Tamil music featuring students and professional musicians",
-      date: "June 20, 2024",
-      time: "7:00 PM - 9:30 PM",
-      location: "SLIIT Auditorium",
+      title: "Sports Fiesta",
+      description: "மாணவர்களின் விளையாட்டுத் திறன்களை வெளிப்படுத்தும் மகிழ்ச்சியான விளையாட்டு விழா.",
+      date: "ஆணி 20, 2024",
+      time: "7:00 PM – 9:30 PM",
+      location: "SLIIT பிரதான கலையரங்கு",
       status: "completed",
       attendees: "180+",
-      highlights: ["Student performances", "Professional musicians", "Traditional instruments"],
-      image: "/carnatic-music-veena.jpg"
+      highlights: ["விளையாட்டு போட்டிகள்", "அணி விளையாட்டுகள்", "விளையாட்டு நிகழ்ச்சிகள்"],
+      image: "/carnatic-music-veena.jpg",
+      link: "https://www.facebook.com/share/p/1ASnj8f2r8/"
     },
     {
       id: 5,
-      title: "Sangam Literature Workshop",
-      description: "Deep dive into classical Tamil literature with focus on Sangam poetry and Thirukkural",
-      date: "July 15, 2024",
+      title: "தமிழ் இலக்கியப் பயிற்சி வகுப்பு",
+      description: "பண்பாட்டு கவிதை மற்றும் பாரம்பரிய இலக்கியங்களைப் பற்றி கலந்துரையாடும் பயிற்சி நிகழ்ச்சி",
+      date: "சித்திரை 2024",
       time: "6:00 PM - 8:00 PM",
       location: "SLIIT Library",
       status: "upcoming",
       attendees: "30",
-      highlights: ["Sangam poetry", "Thirukkural study", "Literary analysis"],
+      highlights: ["சங்க கவிதை", "திருக்குறள் ஆய்வு", "இலக்கிய பகுப்பாய்வு"],
       image: "/tamil-script-and-ancient-palm-leaf-manuscripts.jpg"
     },
     {
       id: 6,
-      title: "Cultural Heritage Exhibition",
-      description: "Showcasing ancient Tamil artifacts, manuscripts, and cultural artifacts",
-      date: "August 10, 2024",
+      title: "பண்பாட்டு மரபைப் பிரதிபலிக்கும் கண்காட்சி",
+      description: "தமிழ் பழங்காலச் சின்னங்கள் மற்றும் கையெழுத்துப் பதிவுகளின் பார்வையிடல்",
+      date: "ஆனி 2024",
       time: "10:00 AM - 6:00 PM",
       location: "SLIIT Exhibition Hall",
       status: "upcoming",
       attendees: "100+",
-      highlights: ["Ancient artifacts", "Manuscripts", "Cultural displays"],
+      highlights: ["பழங்கால சின்னங்கள்", "கையெழுத்துப் பதிவுகள்", "பண்பாட்டு காட்சிகள்"],
       image: "/tamil-ancient-manuscripts.jpg"
     }
   ]
@@ -118,66 +122,69 @@ export function AboutSection() {
   const galleryItems = [
     {
       id: 1,
-      title: "Bharatanatyam Performance",
-      description: "Traditional classical dance performance at our cultural festival",
+      title: "கலாநேத்ரா",
+      description: "தமிழ் கலாச்சாரம் மற்றும் பாரம்பரிய கலைகளை கொண்டாடும் நிகழ்வு",
       image: "/bharatanatyam-classical-dance.jpg",
-      category: "Performing Arts",
-      date: "March 2024",
+      category: "பண்பாட்டு நடனம்",
+      date: "பங்குனி  2024",
       likes: 156,
       views: 1234,
-      type: "image"
+      type: "image",
+      link: "https://www.sliit.lk/blog/kalaanethraa-2024/"
     },
     {
       id: 2,
-      title: "Carnatic Music Concert",
-      description: "Beautiful rendition of classical Tamil music by our students",
+      title: "Sports Fiesta",
+      description: "மாணவர்களின் விளையாட்டுத் திறன்களை வெளிப்படுத்தும் விளையாட்டு விழா",
       image: "/carnatic-music-veena.jpg",
-      category: "Music",
-      date: "February 2024",
+      category: "விளையாட்டு",
+      date: "மாசி 2024",
       likes: 203,
       views: 1876,
-      type: "video"
+      type: "video",
+      link: "https://www.facebook.com/share/p/1ASnj8f2r8/"
     },
     {
       id: 3,
-      title: "Pongal Festival Celebration",
-      description: "Community celebration of the harvest festival with traditional rituals",
+      title: "பொங்கல் பெருவிழா",
+      description: "பாரம்பரிய சடங்குகளுடன் சமூக உறவுக ளோடு  இணைந்து கொண்டாடும் அறுவடை பெருவிழா.",
       image: "/pongal-festival-celebration.jpg",
-      category: "Festivals",
-      date: "January 2024",
+      category: "விழாக்கள்",
+      date: "தை 2024",
       likes: 289,
       views: 2156,
-      type: "image"
+      type: "image",
+      link: "https://www.sliit.lk/blog/𝐊𝐚𝐥𝐚𝐚𝐧𝐞𝐭𝐡𝐫𝐚𝐚-2025-கலாந/"
     },
     {
       id: 4,
-      title: "Tamil Literature Workshop",
-      description: "Interactive session on Sangam poetry and classical literature",
+      title: "தமிழ் இலக்கியப் பயிற்சி வகுப்பு",
+      description: "பண்பாட்டு கவிதை மற்றும் பாரம்பரிய இலக்கியங்களைப் பற்றி கலந்துரையாடும் பயிற்சி நிகழ்ச்சி",
       image: "/tamil-script-and-ancient-palm-leaf-manuscripts.jpg",
-      category: "Literature",
-      date: "April 2024",
+      category: "இலக்கியம்",
+      date: "சித்திரை 2024",
       likes: 134,
       views: 987,
       type: "image"
     },
     {
       id: 5,
-      title: "Traditional Music Class",
-      description: "Learning classical instruments with our expert instructors",
+      title: "பாரம்பரிய இசைக் கல்வி",
+      description: "இசை நிபுணர்களுடன் சங்கீத கருவிகளை கற்கும் பயிற்சி",
       image: "/classical-indian-music-concert.jpg",
-      category: "Education",
-      date: "March 2024",
+      category: "கல்வி",
+      date: "மாசி 2024",
       likes: 178,
       views: 1456,
       type: "video"
     },
     {
       id: 6,
-      title: "Cultural Heritage Exhibition",
-      description: "Showcasing ancient Tamil artifacts and manuscripts",
+      title: "பண்பாட்டு மரபைப் பிரதிபலிக்கும் கண்காட்சி",
+      description: "தமிழ் பழங்காலச் சின்னங்கள் மற்றும் கையெழுத்துப் பதிவுகளின் பார்வையிடல்",
       image: "/tamil-ancient-manuscripts.jpg",
-      category: "Heritage",
-      date: "May 2024",
+      category: "பாரம்பரியம்",
+      date: "ஆனி 2024",
       likes: 245,
       views: 1987,
       type: "image"
@@ -199,17 +206,16 @@ export function AboutSection() {
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-4 glass-effect border-primary/30 text-primary">
             <MapPin className="w-3 h-3 mr-2" />
-            SLIIT Tamil Community
+            SLIIT தமிழ் பேசும் குழுமம்
           </Badge>
           
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 premium-heading">
-            <span className="text-gradient-gold">Tamil Cultural Heritage</span>
+            <span className="text-gradient-gold">தமிழ் கலாச்சார பாரம்பரியம்</span>
           </h2>
           
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed modern-text mb-8">
-            Kalanethra celebrates the timeless beauty of Tamil classical arts, literature, and cultural heritage. 
-            We preserve the richness of Sangam literature, Bharatanatyam, Carnatic music, and ancient Tamil wisdom 
-            while fostering a vibrant community at SLIIT.
+            தமிழின் எல்லையற்ற செழுமையைப் போற்றும் கலாநேத்ரா- 
+            சங்க இலக்கிய, பரதநாட்டியம், கர்நாடக இசை, தமிழரின் பழம்பெரும் ஞானம் ஆகியவற்றை பாதுகாத்து பேணும் SLIIT தமிழ் சமூகமாக நாம் செயல்படுகின்றோம்..
           </p>
 
           <Separator className="max-w-md mx-auto mb-8" />
@@ -227,10 +233,10 @@ export function AboutSection() {
         <div className="mb-16">
           <div className="text-center mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 premium-heading">
-              <span className="text-gradient">Our Journey</span>
+              <span className="text-gradient">எங்கள் பயணம்</span>
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto modern-text">
-              Celebrating milestones and upcoming events in our Tamil cultural journey
+              எமது பண்பாட்டுப் பயணத்தில் ஒளிரும் நினைவுகள் முன்னேற்றங்கள் மற்றும்  வரவிருக்கும் நிகழ்வுகளின் பார்வை
             </p>
           </div>
 
@@ -268,7 +274,7 @@ export function AboutSection() {
                               {/* Status Badge */}
                               <div className={`absolute top-4 right-4 transition-all duration-500 ease-out ${cardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} style={{ transitionDelay: `${index * 150 + 300}ms` }}>
                                 <Badge className={`glass-effect border-white/20 text-white ${event.status === 'completed' ? 'bg-green-500/90' : 'bg-blue-500/90'}`}>
-                                  {event.status === 'completed' ? 'Completed' : 'Upcoming'}
+                                  {event.status === 'completed' ? 'நிறைவு' : 'வரவிருக்கும்'}
                                 </Badge>
                               </div>
                               {/* Event Title */}
@@ -288,22 +294,22 @@ export function AboutSection() {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                                   <div className="flex items-center gap-2">
                                     <Calendar className="w-4 h-4 text-primary" />
-                                    <span className="text-muted-foreground">Date:</span>
+                                    <span className="text-muted-foreground">திகதி:</span>
                                     <span className="font-medium text-foreground">{event.date}</span>
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <Clock className="w-4 h-4 text-primary" />
-                                    <span className="text-muted-foreground">Time:</span>
+                                    <span className="text-muted-foreground">நேரம்:</span>
                                     <span className="font-medium text-foreground">{event.time}</span>
                                   </div>
                                   <div className="flex items-center gap-2 sm:col-span-2">
                                     <MapPin className="w-4 h-4 text-primary" />
-                                    <span className="text-muted-foreground">Location:</span>
+                                    <span className="text-muted-foreground">இடம்:</span>
                                     <span className="font-medium text-foreground">{event.location}</span>
                                   </div>
                                   <div className="flex items-center gap-2 sm:col-span-2">
                                     <Users className="w-4 h-4 text-primary" />
-                                    <span className="text-muted-foreground">Attendees:</span>
+                                    <span className="text-muted-foreground">பங்கேற்ப்பாளர்கள்:</span>
                                     <span className="font-medium text-foreground">{event.attendees}</span>
                                   </div>
                                 </div>
@@ -312,7 +318,7 @@ export function AboutSection() {
 
                                 {/* Highlights */}
                                 <div className="space-y-2">
-                                  <p className="text-sm font-medium text-foreground">Event Highlights:</p>
+                                  <p className="text-sm font-medium text-foreground">நிகழ்ச்சி சிறப்பம்சங்கள்:</p>
                                   <div className="flex flex-wrap gap-2">
                                     {event.highlights.map((highlight, idx) => (
                                       <Badge key={idx} variant="outline" className="text-xs glass-effect border-primary/30 text-primary">
@@ -323,10 +329,24 @@ export function AboutSection() {
                                 </div>
 
                                 {/* Action Button */}
-                                <Button className={`w-full primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl ${cardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} variant="outline" style={{ transitionDelay: `${index * 150 + 600}ms` }}>
-                                  {event.status === 'completed' ? 'View Photos' : 'Join Event'}
-                                  <ArrowRight className="w-4 h-4 ml-2" />
-                                </Button>
+                                {event.link ? (
+                                  <Button 
+                                    className={`w-full primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl ${cardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} 
+                                    variant="outline" 
+                                    style={{ transitionDelay: `${index * 150 + 600}ms` }}
+                                    asChild
+                                  >
+                                    <a href={event.link} target="_blank" rel="noopener noreferrer">
+                                      {event.status === 'completed' ? 'Photos- நிகழ்ச்சியின் சிறப்புக் தருணங்களை பார்வையிட' : 'நிகழ்ச்சியில் கலந்து கொள்ள'}
+                                      <ArrowRight className="w-4 h-4 ml-2" />
+                                    </a>
+                                  </Button>
+                                ) : (
+                                  <Button className={`w-full primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl ${cardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} variant="outline" style={{ transitionDelay: `${index * 150 + 600}ms` }}>
+                                    {event.status === 'completed' ? 'Photos- நிகழ்ச்சியின் சிறப்புக் தருணங்களை பார்வையிட' : 'நிகழ்ச்சியில் கலந்து கொள்ள'}
+                                    <ArrowRight className="w-4 h-4 ml-2" />
+                                  </Button>
+                                )}
                               </div>
                             </CardContent>
                           </Card>
@@ -356,7 +376,7 @@ export function AboutSection() {
             className="px-6 primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
             onClick={() => setShowAll((v) => !v)}
           >
-            {showAll ? 'Show less' : 'Show more'}
+            {showAll ? 'குறைவாக காண' : 'மேலும் காண'}
           </Button>
         </div>
 
@@ -364,10 +384,10 @@ export function AboutSection() {
         <div className="mb-16">
           <div className="text-center mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 premium-heading">
-              <span className="text-gradient">Cultural Gallery</span>
+              <span className="text-gradient">கலாச்ச்சார நினைவகம்</span>
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto modern-text">
-              Capturing the beauty and essence of Tamil culture through our community events
+              எங்கள் சமூக நிகழ்வுகள் வழியாக தமிழ்ப் பண்பாட்டின் அழகையும் சாரம்சத்தையும் பதிவு செய்கிறோம்.
             </p>
           </div>
 
@@ -410,9 +430,17 @@ export function AboutSection() {
 
                     {/* Hover Actions */}
                     <div className="absolute bottom-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <Button size="sm" variant="secondary" className="glass-effect h-8 w-8 p-0 primary-gradient text-white hover:scale-110 transition-transform">
-                        <Eye className="w-4 h-4" />
-                      </Button>
+                      {item.link ? (
+                        <Button size="sm" variant="secondary" className="glass-effect h-8 w-8 p-0 primary-gradient text-white hover:scale-110 transition-transform" asChild>
+                          <a href={item.link} target="_blank" rel="noopener noreferrer" aria-label="View photos">
+                            <Eye className="w-4 h-4" />
+                          </a>
+                        </Button>
+                      ) : (
+                        <Button size="sm" variant="secondary" className="glass-effect h-8 w-8 p-0 primary-gradient text-white hover:scale-110 transition-transform">
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                      )}
                       <Button size="sm" variant="secondary" className="glass-effect h-8 w-8 p-0 accent-gradient text-white hover:scale-110 transition-transform">
                         <Share2 className="w-4 h-4" />
                       </Button>
@@ -458,24 +486,23 @@ export function AboutSection() {
           <CardContent>
             <div className="max-w-2xl mx-auto">
               <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 premium-heading">
-                <span className="text-gradient">Join Our Cultural Journey</span>
+                <span className="text-gradient">எங்கள் பண்பாட்டு பயணத்தில் இணைவீர்</span>
               </h3>
               <p className="text-muted-foreground mb-6 modern-text">
-                Become part of a vibrant community dedicated to preserving and celebrating Tamil heritage. 
-                Together, we can ensure that the wisdom of our ancestors continues to inspire future generations.
+                தமிழ் மரபையும் பண்பையும் பாதுகாப்பதும், கொண்டாடுவதும் நோக்கமாகக் கொண்ட உயிரூட்டும் சமூகத்தின் உறுப்பினராக நீங்கள் மாறலாம். நம் முன்னோர்களின் அரிய ஞானம் எதிர்கால சந்ததியினருக்கு பிரகாசமாய் ஒளிரச் செய்வது நமது கடமை.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button className="primary-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
                   <Users className="w-4 h-4 mr-2" />
-                  Join Community
+                  சமூகத்தில் இணைய
                 </Button>
                 <Button className="accent-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
                   <Calendar className="w-4 h-4 mr-2" />
-                  Attend Events
+                  நிகழ்வுகளில் கலந்து கொள்ள
                 </Button>
                 <Button className="gold-gradient text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
                   <Award className="w-4 h-4 mr-2" />
-                  Learn Arts
+                  கலைகளை கற்க
                 </Button>
               </div>
             </div>

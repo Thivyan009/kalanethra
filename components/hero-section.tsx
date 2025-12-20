@@ -144,7 +144,7 @@ export function HeroSection() {
           <div className="space-y-5 sm:space-y-6 animate-fade-in-up">
             <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 glass-effect rounded-full border border-border/50 w-max">
               <div className="w-2 h-2 bg-primary/60 rounded-full mr-3"></div>
-              <span className="text-sm font-medium text-muted-foreground">Tamil Community of SLIIT</span>
+              <span className="text-sm font-medium text-muted-foreground">SLIIT தமிழ் பேசும் மாணவர்களின் சமூகம்</span>
             </div>
 
             <div className="space-y-3 sm:space-y-4">
@@ -155,14 +155,12 @@ export function HeroSection() {
                 </span>
               </h1>
               <p className="modern-text text-lg sm:text-xl md:text-2xl text-muted-foreground animate-slide-in-left">
-                Tamil Cultural Heritage at SLIIT
+                தமிழ் கலாச்சார பாரம்பரியம்
               </p>
             </div>
 
             <p className="modern-text text-sm sm:text-base md:text-lg text-muted-foreground/90 max-w-xl">
-              Celebrate classical arts, literature, and traditions. Join us to preserve
-              <span className="text-gradient font-semibold"> Bharatanatyam</span>,
-              <span className="text-gradient font-semibold"> Carnatic music</span>, and timeless Tamil wisdom.
+              பாரம்பரிய, கலை,, இலக்கியங்கள் மற்றும் மரபுகளை கொண்டாடவும் பரதநாட்டியம், கர்நாடக இசை மற்றும் ஒப்பற்ற தமிழ் ஞானத்தை பாதுகாக்க எங்களோடு இணையுங்கள்.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-1 sm:pt-2">
@@ -172,7 +170,7 @@ export function HeroSection() {
                 asChild
               >
                 <a href="#contact">
-                  Join Our Community
+                  எங்கள் குழுமத்தில் இணைய
                 </a>
               </Button>
               <Button 
@@ -182,7 +180,7 @@ export function HeroSection() {
                 asChild
               >
                 <a href="#events">
-                  Explore Culture
+                  எங்கள் கலாச்சாரத்தை நாடியறிய
                 </a>
               </Button>
             </div>
@@ -191,17 +189,17 @@ export function HeroSection() {
             <div className="pt-4 sm:pt-6 flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2 sm:gap-y-3 text-xs sm:text-sm text-muted-foreground">
               <div className="inline-flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-gradient">500+</span>
-                <span className="modern-text">members</span>
+                <span className="modern-text">உறுப்பினர்கள்</span>
               </div>
               <span className="text-accent">•</span>
               <div className="inline-flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-gradient">40+</span>
-                <span className="modern-text">events/year</span>
+                <span className="modern-text">நிகழ்வுகள்</span>
               </div>
               <span className="text-accent">•</span>
               <div className="inline-flex items-baseline gap-2">
-                <span className="text-2xl font-bold text-gradient">10</span>
-                <span className="modern-text">years strong</span>
+                <span className="text-2xl font-bold text-gradient">10+</span>
+                <span className="modern-text">ஆண்டுகள்</span>
               </div>
             </div>
           </div>

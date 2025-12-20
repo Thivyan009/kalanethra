@@ -8,32 +8,32 @@ import { useScrollAnimation, useScrollAnimationMultiple } from "@/hooks/use-scro
 export function EventsSection() {
   const events = [
     {
-      title: "Ravana Festival 2025",
-      date: "March 15, 2025",
-      time: "6:00 PM - 10:00 PM",
-      location: "SLIIT Main Auditorium",
+      title: "இராவண திருவிழா 2025",
+      date: "பங்குனி 15, 2025",
+      time: "மாலை 6:00 – 10:00",
+      location: "SLIIT பிரதான கலையரங்கு",
       description:
-        "A grand celebration featuring traditional dance, music, and theatrical performances depicting the epic tale of Ravana.",
+        "பாரம்பரிய நடனம், இசை மற்றும் நாடகக் கலை நிகழ்ச்சிகளின் மூலம் இராவண னின் கதையை உயிரோட்டமாகக் காணும் பெருமழை திருவிழா.",
       image:
         "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-10-09%20at%204.06.39%E2%80%AFPM-2rHvxye62W9ehuwhjZUOyLECgqk0Mi.png",
       featured: true,
     },
     {
-      title: "Tamil Cultural Night",
-      date: "April 8, 2025",
-      time: "7:00 PM - 11:00 PM",
-      location: "SLIIT Open Grounds",
-      description: "An evening of Tamil arts, cuisine, and cultural exhibitions showcasing our rich heritage.",
+      title: "தமிழர் பண்பாட்டு இரவு",
+      date: "சித்திரை 25, 2025",
+      time: "மாலை 7:00 – 11:00",
+      location: "SLIIT திறந்த மைதானம்",
+      description: "தமிழ் கலைகளும், பாரம்பரிய உணவுகளும் இணைந்து தமிழ் பண்பாட்டின் கலைத்திறனையும் செழுமையான மரபையும் வெளிப்படுத்தும் சிறப்பு மாலை.",
       image:
         "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-10-09%20at%204.06.24%E2%80%AFPM-xlgedxmEufWSy2Tq8OfcI1EnVFnkIZ.png",
       featured: false,
     },
     {
-      title: "Classical Music Concert",
-      date: "May 20, 2025",
-      time: "5:00 PM - 9:00 PM",
-      location: "SLIIT Auditorium",
-      description: "Experience the divine melodies of Carnatic music and traditional Tamil instruments.",
+      title: "பாரம்பரிய சங்கீதக் கச்சேரி",
+      date: "ஆனி 20, 2025",
+      time: "மாலை 5:00 – 9:00",
+      location: "SLIIT பிரதான கலையரங்கு",
+      description: "கர்நாடக இசை மற்றும் பாரம்பரிய தமிழ் இசைக்கருவிகளின் தெய்வீக நாதங்களைக் கேட்டு அனுபவிக்க ஒரு அற்புத அனுபவம்.",
       image: "/classical-indian-music-concert.jpg",
       featured: false,
     },
@@ -60,15 +60,12 @@ export function EventsSection() {
         <div className="text-center mb-20 scroll-animate">
           <div className="relative inline-block mb-8">
             <h2 className="text-6xl md:text-8xl font-bold premium-heading text-balance">
-              <span className="text-gradient-gold">Sacred</span>
-              <br />
-              <span className="text-gradient">Gatherings</span>
+              <span className="text-gradient-gold">ஒன்றுகூடல்</span>
             </h2>
             <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-32 h-1 primary-gradient rounded-full"></div>
           </div>
           <p className="text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed text-pretty">
-            Join us in celebrating the eternal legacy of Tamil culture through sacred gatherings, 
-            mystical performances, and divine celebrations that unite our community.
+            நம் சமூகத்தை ஒன்றிணைக்கும் புனித ஒன்றுகூடல்கள், மர்மமிக்க கலை நிகழ்ச்சிகள் மற்றும் தெய்வீக விழாக்கள் மூலம் தமிழ் பண்பாட்டின் நிரந்தர பாரம்பரியத்தை கொண்டாட எங்களுடன் இணைந்திருங்கள்.
           </p>
           <div className="flex items-center justify-center gap-6 mt-8">
             <div className="w-20 h-0.5 primary-gradient rounded-full"></div>
@@ -97,7 +94,7 @@ export function EventsSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute top-6 left-6 ravana-gradient text-primary-foreground px-6 py-3 rounded-full font-bold text-lg animate-ravana-glow shadow-lg">
-                  Sacred Gathering
+                  புனித ஒன்றுகூடல்
                 </div>
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="text-white text-2xl font-bold font-[family-name:var(--font-playfair)] text-shadow-lg">
@@ -116,7 +113,7 @@ export function EventsSection() {
                       <Calendar className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">Sacred Date</div>
+                      <div className="text-sm text-muted-foreground">திகதி</div>
                       <span className="text-lg font-semibold">{events[0].date}</span>
                     </div>
                   </div>
@@ -125,7 +122,7 @@ export function EventsSection() {
                       <Clock className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">Divine Time</div>
+                      <div className="text-sm text-muted-foreground">புனித நேரம்</div>
                       <span className="text-lg font-semibold">{events[0].time}</span>
                     </div>
                   </div>
@@ -134,13 +131,13 @@ export function EventsSection() {
                       <MapPin className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">Sacred Ground</div>
+                      <div className="text-sm text-muted-foreground">புனித வளாகம்</div>
                       <span className="text-lg font-semibold">{events[0].location}</span>
                     </div>
                   </div>
                 </div>
                 <Button variant="gold" size="lg" className="font-bold px-8 py-4 text-lg">
-                  Enter the Gathering
+                  ஒன்றுகூடலில் கலந்துகொள்ள
                 </Button>
               </div>
             </div>
@@ -185,7 +182,7 @@ export function EventsSection() {
                   variant="outline"
                   className="w-full"
                 >
-                  Learn More
+                  மேலும் அறிய
                 </Button>
               </div>
             </Card>

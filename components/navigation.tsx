@@ -18,11 +18,11 @@ export function Navigation() {
   }, [])
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Events", href: "#events" },
-    { name: "Culture", href: "#culture" },
-    { name: "Contact", href: "#contact" },
+    { name: "முகப்பு", href: "#home" },
+    { name: "எங்களைப் பற்றி", href: "#about" },
+    { name: "நிகழ்வுகள்", href: "#events" },
+    { name: "பண்பாடு", href: "#culture" },
+    { name: "தொடர்பு", href: "#contact" },
   ]
 
   return (
@@ -64,7 +64,7 @@ export function Navigation() {
               </a>
             ))}
             <Button className="primary-gradient text-white btn-enhanced font-semibold px-8 py-2 modern-shadow-lg glow-shadow">
-              Join Community
+              சமூகத்தில் இணைய
             </Button>
           </div>
 
@@ -98,7 +98,7 @@ export function Navigation() {
               </a>
             ))}
             <Button className="w-full mt-6 primary-gradient text-white btn-enhanced font-semibold py-4 modern-shadow-lg glow-shadow">
-              Join Community
+              சமூகத்தில் இணைய
             </Button>
           </div>
         </div>
