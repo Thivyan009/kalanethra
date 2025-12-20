@@ -11,7 +11,7 @@ export function HeroSection() {
   const [isDeleting, setIsDeleting] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   
-  const words = ["Kalanethra", "கலைநேத்ரா", "Kalanethra"]
+  const words = ["Kalanethra", "கலாநேத்ரா", "Kalanethra"]
   const typingSpeed = 150
   const deletingSpeed = 100
   const pauseTime = 2000
